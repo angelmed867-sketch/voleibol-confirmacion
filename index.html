@@ -1,0 +1,108 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>UPEC - Código Validado</title>
+    <style>
+        * {
+            box-sizing: border-box;
+            margin: 0;
+            padding: 0;
+        }
+
+        body {
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+            background: linear-gradient(135deg, #0f2027, #203a43, #2c5364);
+            color: #fff;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            min-height: 100vh;
+            padding: 20px;
+        }
+
+        .container {
+            background: rgba(255, 255, 255, 0.05);
+            backdrop-filter: blur(10px);
+            border: 1px solid rgba(255, 255, 255, 0.1);
+            border-radius: 16px;
+            box-shadow: 0 8px 32px 0 rgba(0, 0, 0, 0.37);
+            max-width: 600px;
+            width: 100%;
+            overflow: hidden;
+            text-align: center;
+            padding-bottom: 30px;
+        }
+
+        .promo-img {
+            width: 100%;
+            height: auto;
+            display: block;
+            border-bottom: 4px solid #00cc66; /* Verde validado */
+        }
+
+        .qr-section {
+            margin-top: 25px;
+            padding: 0 20px;
+        }
+
+        .qr-section h2 {
+            font-size: 1.4rem;
+            margin-bottom: 10px;
+            color: #00ff88;
+            text-transform: uppercase;
+            letter-spacing: 1px;
+        }
+
+        .qr-section p {
+            font-size: 0.9rem;
+            color: #ccc;
+            margin-bottom: 20px;
+        }
+
+        #qrcode {
+            background: white;
+            padding: 15px;
+            border-radius: 12px;
+            display: inline-block;
+            box-shadow: 0 4px 15px rgba(0,0,0,0.2);
+        }
+
+        #qrcode img {
+            display: block;
+            margin: 0 auto;
+        }
+    </style>
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/qrcodejs/1.0.0/qrcode.min.js"></script>
+</head>
+<body>
+
+    <div class="container">
+        <img src="image_51a943.jpg" alt="Campeonato de Voleibol UPEC" class="promo-img">
+
+        <div class="qr-section">
+            <h2>Código Verificado</h2>
+            <p>Escanea este código para acceder o compartir esta página de validación</p>
+            
+            <div id="qrcode"></div>
+        </div>
+    </div>
+
+    <script>
+        // Detecta automáticamente la URL actual de la página web
+        const currentUrl = window.location.href;
+
+        // Genera el código QR con la URL actual
+        new QRCode(document.getElementById("qrcode"), {
+            text: currentUrl,
+            width: 180,
+            height: 180,
+            colorDark : "#000000",
+            colorLight : "#ffffff",
+            correctLevel : QRCode.CorrectLevel.H
+        });
+    </script>
+
+</body>
+</html>
